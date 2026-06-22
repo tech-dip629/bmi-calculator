@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>BMI Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .bg-orb-1 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .bg-orb-2 {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(156, 39, 176, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -50px;
+            right: -50px;
+            animation: float 10s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        label {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px 110px 16px 50px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(76, 175, 80, 0.6);
+        }
+
+        .unit-label {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .height-toggle {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(76, 175, 80, 0.25);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: rgba(76, 175, 80, 0.9);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .height-toggle:hover {
+            background: rgba(76, 175, 80, 0.4);
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            margin-top: 90px;
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 35px rgba(76, 175, 80, 0.5);
+        }
+
+        .result {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            display: none;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .bmi-number {
+            font-size: 56px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .bmi-category {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .category-blue {
+            background: rgba(33, 150, 243, 0.3);
+            color: #90CAF9;
+        }
+
+        .category-green {
+            background: rgba(76, 175, 80, 0.3);
+            color: #81C784;
+        }
+
+        .category-yellow {
+            background: rgba(255, 193, 7, 0.3);
+            color: #FFD54F;
+        }
+
+        .category-red {
+            background: rgba(244, 67, 54, 0.3);
+            color: #EF9A9A;
+        }
+
+        .message {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-orb-1"></div>
+    <div class="bg-orb-2"></div>
+
+    <div class="container">
+        <div class="card">
+            <h1>BMI Calculator</h1>
+            <p>Get your Body Mass Index instantly</p>
+
+            <label>Weight</label>
+            <div class="input-wrapper">
+                <span class="input-icon">⚖️</span>
+                <input type="number" id="weight" placeholder="Enter weight">
+                <span class="unit-label">kg</span>
+            </div>
+
+            <label>Height</label>
+            <div class="input-wrapper">
+                <span class="input-icon">📏</span>
+                <input type="number" id="height" placeholder="e.g. 183">
+                <button class="height-toggle" onclick="toggleUnit()">cm</button>
+            </div>
+
+            <button onclick="calculateBMI()">Calculate BMI</button>
+
+            <div id="result" class="result">
+                <div class="bmi-number" id="bmiNumber">0</div>
+                <div class="bmi-category" id="bmiCategory">Normal</div>
+                <div class="message" id="message">Enter your data</div>
+            </div>
+        </div>
+    </div>
+<script>
+   let unitType = 'cm'
+
+   function toggleUnit() {
+    let btn = document.getElementById('height').nextElementSibling
+    let input = document.getElementById('height')
+
+    if (unitType === 'cm') {
+        unitType = 'm'
+        btn.textContent = 'm'
+        input.placeholder = 'e.g 1.83'
+    }else{
+        unitType = 'cm'
+        btn.textContent = 'cm'
+        input.placeholder = 'e.g 183'
+    }
+    input.value = ""
+
+   }
+    function calculateBMI() {
+        let weight = document.getElementById('weight').value
+        let height = document.getElementById('height').value
+
+        if(weight === "" || height === ""){
+            alert('input both weight and height')
+            return
+        }
+
+        weight = Number(weight)
+        height = Number(height)
+
+        if(weight <= 0 || height <= 0){
+            alert('input postive numbers')
+            return
+        }
+
+        if(unitType === 'cm'){
+            height = height / 100
+        }
+
+        let bmi = weight / (height * height);
+
+        let category = ''
+        let categoryClass = ""
+        let message = ""
+
+        if (bmi < 18.5) {
+            category = "Underweight"
+            categoryClass = "category-blue"
+            message = "You are underweight. Consider eating a balanced diet and consulting a healthcare professional if necessary."
+        }
+        else if (bmi >= 18.5 && bmi <= 24.9) {
+            category = "Normal Weight"
+            categoryClass = "category-green"
+            message = "Great job! You have a healthy weight. Keep maintaining your healthy lifestyle."
+        }
+        else if (bmi >= 25 && bmi <= 29.9) {
+            category = "Overweight"
+            categoryClass = "category-yellow"
+            message = "You are overweight. Consider regular exercise and healthy eating habits."
+        }
+        else {
+            category = "Obese"
+            categoryClass = "category-red"
+            message = "You are obese. It is advisable to work on reducing excess weight through proper diet and exercise."
+        }
+
+        let bmiRounded = bmi.toFixed(1)
+
+        document.getElementById("bmiNumber").textContent = bmiRounded
+        document.getElementById("bmiCategory").textContent = category
+        document.getElementById("bmiCategory").className = "bmi-category " + categoryClass
+        document.getElementById("message").textContent = message
+
+        let resultDiv = document.getElementById("result")
+        resultDiv.className = "result show"
+    }
+</script>
+</body>
+
+</html>
